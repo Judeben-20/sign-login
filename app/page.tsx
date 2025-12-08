@@ -1,43 +1,20 @@
-"use client"
-
-import { useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { useAuth } from "@/contexts/auth-context"
-import { AnimatedBackground } from "@/components/animated-background"
-import { AuthForm } from "@/components/auth-form"
+import Link from "next/link"
 
 export default function Home() {
-  const { user, isLoading } = useAuth()
-  const router = useRouter()
-
-  useEffect(() => {
-    if (!isLoading && user) {
-      router.push("/dashboard")
-    }
-  }, [user, isLoading, router])
-
-  // Show loading state while checking auth
-  if (isLoading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <AnimatedBackground />
-        <div className="relative z-10 flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-muted-foreground">Loading...</p>
-        </div>
-      </main>
-    )
-  }
-
-  // Don't render auth form if already authenticated
-  if (user) {
-    return null
-  }
-
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 md:p-8">
-      <AnimatedBackground />
-      <AuthForm />
+    <main className="flex min-h-screen flex-col items-center justify-center p-6">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">Welcome</h1>
+        <p className="text-muted-foreground mb-8 text-lg">Sign in or create an account to get started</p>
+        <div className="flex gap-4 justify-center">
+          <Link href="/login" className="rounded-md bg-primary px-6 py-2 font-medium text-primary-foreground hover:bg-primary/90">
+            Login
+          </Link>
+          <Link href="/signup" className="rounded-md border px-6 py-2 font-medium hover:bg-accent">
+            Sign Up
+          </Link>
+        </div>
+      </div>
     </main>
   )
 }
